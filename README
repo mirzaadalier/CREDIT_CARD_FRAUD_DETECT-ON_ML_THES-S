@@ -1,0 +1,24 @@
+# Credit Card Fraud Detection: Cost-Sensitive Machine Learning Pipeline
+
+This repository contains the machine learning pipeline and exploratory data analysis developed for an academic thesis at Piri Reis University. The project focuses on addressing the extreme class imbalance problem (0.17% fraud rate) inherent in financial transaction data.
+
+## 🎯 Project Objective
+Traditional accuracy metrics fail in real-world fraud detection. This project shifts the paradigm from simple classification to cost-sensitive learning. The ultimate goal is to build a robust model that maximizes the detection of fraudulent transactions (Recall) while minimizing false alarms (Precision), evaluated primarily through the Precision-Recall Area Under Curve (PR-AUC).
+
+## 🛠️ Methodology & Architecture
+- **Zero-Leakage Pipeline:** Implemented an `ImbPipeline` ("Central Referee") architecture to ensure synthetic oversampling (SMOTE) is strictly confined to the training dataset, preventing data leakage.
+- **Robust Scaling:** Utilized `RobustScaler` to handle extreme financial outliers based on median and IQR values.
+- **Algorithmic Benchmarking:** Conducted a head-to-head comparison between baseline models (Logistic Regression) and advanced ensemble architectures (XGBoost, LightGBM, CatBoost).
+- **Hyperparameter Optimization:** Executed exhaustive search using `RandomizedSearchCV` to map the performance ceilings of tree-based models.
+
+## 🗂️ Repository Structure
+- `veri_analizi.ipynb`: Exploratory Data Analysis (EDA), feature correlation, and visualization.
+- `veri_analizi_notebooklm.md`: Comprehensive notes and analytical deductions regarding data imbalance.
+- `.gitignore`: Configured to exclude the raw, high-volume `creditcard.csv` dataset.
+
+## 🚀 Getting Started
+To replicate this environment locally:
+1. Clone the repository: `git clone https://github.com/mirzaadalier/CREDIT_CARD_FRAUD_DETECT-ON_ML_THES-S.git`
+2. Download the Kaggle Credit Card Fraud dataset and place `creditcard.csv` in the root directory.
+3. Install dependencies using Anaconda or pip (e.g., `scikit-learn`, `xgboost`, `imbalanced-learn`).
+4. Execute the Jupyter Notebook to run the pipeline.
