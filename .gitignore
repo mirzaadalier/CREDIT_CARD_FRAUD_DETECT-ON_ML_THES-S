@@ -1,1 +1,7 @@
 creditcard.csv
+*.npz
+api/model.joblib
+api/test_ornekleri.csv
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
